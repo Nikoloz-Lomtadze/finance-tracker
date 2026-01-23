@@ -7,6 +7,7 @@ create table categories(   --- table which collects possible categories on which
 );
 
 
+
 create table users(  --- table with users information
 	user_id  int generated always as identity primary key,
 	username varchar(20) unique not null,

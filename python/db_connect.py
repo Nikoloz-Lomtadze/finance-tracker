@@ -1,34 +1,34 @@
 import psycopg2 as pg2
 
-secret = "Pipetc77"
-sql_file_path = r'C:\Users\nikol\OneDrive\Desktop\Finance_Tracker\sql\finance_Tracker_Query.sql'
+secret = 'abs' #ENTER YOUR DATABASE PASSWORDS HERE
+sql_file_path = r'sql/finance_Tracker_Query.sql'#ENTER YOUR SQL PATH HERE
 
-try:
-    conn = pg2.connect(
-        dbname="test2",
-        user="postgres",
-        password=secret,
+def db_connection(): #connecting to database
+    return pg2.connect(
+        dbname="test2", #ENTER YOUR DATABASE NAME HERE
+        user="postgres", #ENTER YOUR USER NAME HERE
+        password=secret,  
     )
-    cur = conn.cursor()
-    print("Connection successful")
 
-    with open(sql_file_path, 'r') as r:
-        sql = r.read()
-    cur.execute(sql)
-    conn.commit()
-    print("SQL file executed successfully")
+def db_execute(conn,file_path): #creating tables,inserts,triggers,procedures
+    with conn.cursor() as cur:
+        with open(file_path,'r') as sql_file:
+            sql =  sql_file.read()
+        cur.execute(sql)
+    
 
    
-except Exception as e:
-    print("Something went wrong:", e)
-
-finally:
-
-    if 'cur' in locals():
-        cur.close()
-    if 'conn' in locals():
-        conn.close()
-
+def main(): #connecting and execuding our sql file (combine of function above)
+    try:
+        with db_connection() as conn:
+            print("connection succesfull!!")
+            db_execute(conn,sql_file_path)
+            print("sql file executed succesfuly")
+    except Exception as e:
+        print(f"something went wrong: {e}")
+    
+if __name__ == "__main__":
+    main()
 
 
 
