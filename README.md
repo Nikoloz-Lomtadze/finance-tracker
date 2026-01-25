@@ -80,3 +80,5 @@ This project is designed as a **learning + portfolio project**, simulating a rea
 Created by Nikoloz Lomtadze
 Junior Data Analyst / Python Developer
 **Portfolio project**
+
+
